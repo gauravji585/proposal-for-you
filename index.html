@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You 💖</title>
+<meta name="description" content="A tiny corner of the internet, made just for someone special.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff5d8f' d='M12 21s-8-5.5-10-10C.5 7 3 4 6.5 4 9 4 11 5.5 12 7.5 13 5.5 15 4 17.5 4 21 4 23.5 7 22 11c-2 4.5-10 10-10 10z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+<div id="floaters" aria-hidden="true"></div>
+<div id="fireworks" aria-hidden="true"></div>
+
+<button id="musicBtn" class="music-btn" aria-label="Toggle music" title="Music on/off">
+  <span id="musicIcon">🎵</span>
+</button>
+
+<main id="stage">
+
+  <!-- ============ SCENE 0 : PERSONALIZE ============ -->
+  <section id="scene-setup" class="scene">
+    <div class="setup-card">
+      <div class="big-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="pulse-heart"><path d="M12 21s-8-5.5-10-10C.5 7 3 4 6.5 4 9 4 11 5.5 12 7.5 13 5.5 15 4 17.5 4 21 4 23.5 7 22 11c-2 4.5-10 10-10 10z"/></svg>
+      </div>
+      <h2 class="script setup-title">Make it theirs 💞</h2>
+      <p class="setup-sub">This little site becomes a personal proposal — add their name and yours, get a shareable link, and preview exactly what they will see.</p>
+      <label class="field"><span>Their name 💘</span>
+        <input id="inCrush" maxlength="40" placeholder="their name…" autocomplete="off"></label>
+      <label class="field"><span>Your name 🌟</span>
+        <input id="inSender" maxlength="40" placeholder="your name…" autocomplete="off"></label>
+      <button id="applyBtn" class="btn">Make it theirs ✨</button>
+      <div id="shareBox" class="share-box hidden">
+        <p class="share-label">Your personal link — copy it and send it to them:</p>
+        <div class="share-row">
+          <input id="shareUrl" readonly>
+          <button id="copyBtn" class="btn ghost small">copy</button>
+        </div>
+        <button id="previewBtn" class="btn">See what they'll get 👀</button>
+        <button id="editNames" class="edit-names">edit names</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 1 : ENVELOPE ============ -->
+  <section id="scene-envelope" class="scene active">
+    <div id="envelopeWrap">
+      <div id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+        <div class="flap"></div>
+        <div class="letter"><span>For You&nbsp;💌</span></div>
+        <div class="face front">
+          <div class="stamp">💌</div>
+          <div class="addr" id="envAddr">To: The Most Wonderful Person<br>in My Whole World</div>
+          <div class="heart-seal">♥</div>
+          <p class="tap-hint">tap the envelope</p>
+        </div>
+        <div class="face back"></div>
+      </div>
+    </div>
+    <p class="subtext glow">Psst… something is waiting for you inside ✨</p>
+  </section>
+
+  <!-- ============ SCENE 2 : LETTER ============ -->
+  <section id="scene-letter" class="scene">
+    <div class="paper">
+      <h2 class="script" id="letterGreeting">My Dearest,</h2>
+      <p id="typed"></p>
+      <p class="sign script" id="letterSign">— always yours</p>
+      <button id="letterNext" class="btn hidden">There is one more thing… 💫</button>
+    </div>
+    <button id="skipType" class="skip">show it all</button>
+  </section>
+
+  <!-- ============ SCENE 3 : QUESTION ============ -->
+  <section id="scene-question" class="scene">
+    <div class="q-card">
+      <div class="big-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="pulse-heart"><path d="M12 21s-8-5.5-10-10C.5 7 3 4 6.5 4 9 4 11 5.5 12 7.5 13 5.5 15 4 17.5 4 21 4 23.5 7 22 11c-2 4.5-10 10-10 10z"/></svg>
+      </div>
+      <h2 class="script q-title">Will you be mine?</h2>
+      <p class="q-sub">…because you have been my favorite thought, every single day.</p>
+      <div class="q-btns">
+        <button id="yesBtn" class="btn yes">Yes 💖</button>
+        <button id="noBtn" class="btn no">No</button>
+      </div>
+      <p id="noTease" class="q-note"></p>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 4 : CELEBRATION ============ -->
+  <section id="scene-party" class="scene">
+    <h2 class="script party-title">Yayyy!!! 💖🎉</h2>
+    <p class="party-sub">You just made me the happiest person alive.</p>
+
+    <div class="couple" aria-hidden="true">
+      <svg viewBox="0 0 220 150" class="couple-svg">
+        <ellipse cx="110" cy="140" rx="95" ry="6" class="ground"/>
+        <!-- person A -->
+        <g class="person">
+          <circle cx="80" cy="62" r="16" class="skin"/>
+          <path d="M64 58a16 16 0 0 1 32 0z" class="hair-a"/>
+          <path d="M62 132c0-30 6-48 18-48s18 18 18 48z" class="shirt-a"/>
+          <circle cx="70" cy="58" r="2" class="eye"/><circle cx="90" cy="58" r="2" class="eye"/>
+          <path d="M73 69q7 5 14 0" class="smile"/>
+          <circle cx="104" cy="90" r="8" class="blush"/>
+        </g>
+        <!-- heart held between -->
+        <path class="held-heart" d="M110 62c-2-6-8-8-12-4s-2 9 12 17c14-8 16-13 12-17s-10-2-12 4z"/>
+        <!-- person B -->
+        <g class="person">
+          <circle cx="140" cy="62" r="16" class="skin"/>
+          <path d="M124 62a16 16 0 0 1 32 0v14a30 30 0 0 1-32 0z" class="hair-b"/>
+          <path d="M122 132c0-30 6-48 18-48s18 18 18 48z" class="shirt-b"/>
+          <circle cx="133" cy="60" r="2" class="eye"/><circle cx="147" cy="60" r="2" class="eye"/>
+          <path d="M135 70q6 5 11 0" class="smile"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="promise">From this day on: more smiles, more silly jokes,<br>and a whole lot of us. 🥰</p>
+    <div class="party-btns">
+      <button id="moreLove" class="btn ghost">more love 💘</button>
+      <button id="replay" class="btn ghost">replay our story</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

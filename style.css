@@ -1,0 +1,234 @@
+/* ================= base ================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Quicksand',system-ui,sans-serif;
+  color:#ffeef4;
+  background:linear-gradient(180deg,#160b2b 0%,#241145 45%,#3a1b57 80%,#4b2158 100%);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ================= sky + overlays ================= */
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+
+#floaters{
+  position:fixed;left:0;right:0;bottom:0;height:38vh;
+  z-index:1;pointer-events:none;overflow:hidden;
+  transition:opacity 1.2s;
+}
+body.party #floaters{opacity:.25}
+
+#fireworks{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+
+.fh{position:absolute;bottom:-40px;font-size:18px;opacity:0;animation:rise linear forwards}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  12%{opacity:.9}
+  100%{transform:translateY(-46vh) rotate(40deg);opacity:0}
+}
+
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;animation:spark-out 1s ease-out forwards}
+@keyframes spark-out{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+.confetti{position:absolute;top:-12px;border-radius:2px;animation:fall linear forwards;z-index:6}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+/* ================= music button ================= */
+.music-btn{
+  position:fixed;top:16px;right:16px;z-index:20;
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.10);backdrop-filter:blur(6px);
+  display:grid;place-items:center;font-size:20px;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
+  transition:transform .2s,background .2s;
+}
+.music-btn:hover{transform:scale(1.08);background:rgba(255,255,255,.18)}
+.music-btn.playing #musicIcon{animation:bop 1s ease-in-out infinite}
+@keyframes bop{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+
+/* ================= stage / scenes ================= */
+#stage{position:fixed;inset:0;z-index:5}
+.scene{
+  position:absolute;inset:0;display:none;overflow-y:auto;
+  padding:20px 16px;text-align:center;
+}
+.scene.active{display:flex}
+.scene>*{margin:auto}
+
+.glow{text-shadow:0 0 18px rgba(255,150,190,.8),0 0 40px rgba(255,120,170,.4)}
+.script{font-family:'Dancing Script',cursive}
+.subtext{margin-top:34px;font-size:1.02rem;letter-spacing:.4px;opacity:.95}
+.hidden{display:none!important}
+
+/* ================= scene 1 : envelope ================= */
+#envelopeWrap{perspective:900px;transition:opacity .6s,transform .6s}
+#envelopeWrap.gone{opacity:0;transform:scale(.85) translateY(-30px);pointer-events:none}
+
+#envelope{
+  position:relative;width:min(330px,86vw);height:215px;margin:0 auto;
+  transform-style:preserve-3d;cursor:pointer;outline:none;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));
+  transition:transform .25s;
+}
+#envelope:hover{transform:translateY(-6px)}
+#envelope:focus-visible{outline:3px solid #ffd1e3;border-radius:8px}
+
+#envelope .flap{
+  position:absolute;top:0;left:0;width:100%;height:52%;z-index:5;
+  background:linear-gradient(#f9b3c6,#ef87a4);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;transition:transform .8s ease;
+  backface-visibility:visible;
+}
+#envelope.open .flap{transform:rotateX(180deg);z-index:1}
+
+#envelope .letter{
+  position:absolute;left:5%;top:14%;width:90%;height:72%;z-index:2;
+  background:linear-gradient(#fffdf8,#fff3f6);
+  border-radius:6px;display:grid;place-items:center;
+  color:#c2436a;font-family:'Dancing Script',cursive;font-size:1.35rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+  transition:transform .9s cubic-bezier(.22,1.2,.36,1) .75s;
+}
+#envelope.open .letter{transform:translateY(-78%) rotate(-3deg)}
+#envelope.open{cursor:default}
+
+#envelope .face.front{
+  position:absolute;inset:0;z-index:4;border-radius:6px;
+  background:
+    linear-gradient(to bottom right,rgba(120,20,55,.16) 0 49.5%,transparent 50%) top left/50.5% 100% no-repeat,
+    linear-gradient(to bottom left,rgba(120,20,55,.16) 0 49.5%,transparent 50%) top right/50.5% 100% no-repeat,
+    linear-gradient(#f28ca6,#e06a8d);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+}
+#envelope .face.back{position:absolute;inset:0;z-index:0;border-radius:6px;background:#d95f82}
+
+.stamp{
+  align-self:flex-start;margin:10px 0 0 12px;
+  background:#fff;border-radius:4px;padding:4px 6px;font-size:15px;
+  box-shadow:0 2px 5px rgba(0,0,0,.15);transform:rotate(-4deg);
+}
+.addr{font-size:.86rem;color:#fff;opacity:.95;line-height:1.5}
+.heart-seal{
+  width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7fa3,#e23b6c);
+  display:grid;place-items:center;color:#fff;font-size:24px;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);animation:seal-pulse 1.8s infinite;
+}
+@keyframes seal-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.tap-hint{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#fff;opacity:.75;margin-bottom:8px}
+
+/* ================= scene 2 : letter ================= */
+.paper{
+  position:relative;max-width:560px;width:100%;
+  background:linear-gradient(#fffdf8,#fff4f7);
+  color:#7a2c49;border-radius:14px;padding:38px 30px 30px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+  text-align:left;line-height:1.85;font-size:1.04rem;
+}
+.paper h2{color:#c2436a;font-size:2.2rem;margin-bottom:14px}
+.paper .sign{text-align:right;font-size:1.6rem;color:#d4547c;margin-top:18px}
+.paper::before{
+  content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:110px;height:22px;background:rgba(255,182,205,.45);
+  filter:blur(1px);border-radius:2px;
+}
+#typed{min-height:11.5em;white-space:pre-wrap}
+#typed::after{content:"|";color:#e06a8d;animation:blink 1s steps(1) infinite}
+#typed.done::after{content:""}
+@keyframes blink{50%{opacity:0}}
+
+.skip{
+  margin:16px auto 0;display:block;font-size:.8rem;letter-spacing:1px;
+  color:#ffd1e3;opacity:.65;text-decoration:underline;padding:8px;
+}
+.skip:hover{opacity:1}
+.paper .btn{margin-top:16px}
+
+/* ================= buttons ================= */
+.btn{
+  display:inline-block;padding:14px 30px;border-radius:999px;
+  font-weight:700;font-size:1.05rem;letter-spacing:.3px;color:#fff;
+  background:linear-gradient(135deg,#ff5d8f,#ff8fab);
+  box-shadow:0 10px 26px rgba(255,93,143,.45);
+  transition:transform .18s,box-shadow .18s,filter .18s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 32px rgba(255,93,143,.6)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,209,227,.7);box-shadow:none;color:#ffd1e3}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ================= scene 3 : question ================= */
+.q-card{
+  position:relative;
+  max-width:520px;width:100%;padding:34px 26px 30px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:22px;backdrop-filter:blur(10px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.big-heart{width:86px;margin:0 auto 10px;filter:drop-shadow(0 0 22px rgba(255,93,143,.75))}
+.pulse-heart{width:100%;fill:#ff5d8f;animation:pulse 1.15s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}45%{transform:scale(.97)}}
+.q-title{font-size:clamp(2.4rem,8vw,3.4rem);color:#ffd1e3;line-height:1.1}
+.q-sub{margin:12px 0 26px;opacity:.92;font-size:1rem}
+.q-btns{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;min-height:56px}
+.btn.no{background:#3a2a4d;box-shadow:0 10px 22px rgba(0,0,0,.35);font-weight:600}
+.btn.no:hover{filter:brightness(1.15)}
+.q-note{min-height:1.5em;margin-top:18px;color:#ffb9d0;font-style:italic}
+
+/* ================= scene 4 : party ================= */
+.party-title{font-size:clamp(2.6rem,9vw,4rem);color:#ffd1e3;animation:bounce-in .8s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes bounce-in{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.party-sub{margin:10px 0 8px;font-size:1.12rem;opacity:.95}
+.promise{margin:14px 0 26px;line-height:1.8;opacity:.92}
+.couple{width:min(320px,80vw);margin:6px auto;animation:floaty 3.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.couple-svg{width:100%;display:block}
+.ground{fill:#241145}
+.skin{fill:#ffd9c0}.eye{fill:#5a2340}.smile{fill:none;stroke:#5a2340;stroke-width:2;stroke-linecap:round}
+.hair-a{fill:#3f2a3d}.hair-b{fill:#6b3f2e}
+.shirt-a{fill:#5d7ce6}.shirt-b{fill:#e0699e}
+.blush{fill:rgba(255,120,150,.35)}
+.held-heart{fill:#ff5d8f;transform-origin:110px 65px;animation:heartbeat 1s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,93,143,.9))}
+@keyframes heartbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.25)}}
+.party-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* ================= scene 0 : setup ================= */
+.setup-card{
+  max-width:480px;width:100%;padding:32px 26px 28px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:22px;backdrop-filter:blur(10px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center;
+}
+.setup-title{font-size:2.2rem;color:#ffd1e3}
+.setup-sub{margin:10px 0 22px;opacity:.9;font-size:.98rem;line-height:1.6}
+.field{display:block;text-align:left;margin:0 0 16px}
+.field span{display:block;font-size:.85rem;letter-spacing:.5px;color:#ffd1e3;margin-bottom:6px}
+.field input{
+  width:100%;padding:12px 14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);
+  color:#fff;font:inherit;outline:none;
+}
+.field input:focus{border-color:#ff8fab;box-shadow:0 0 0 3px rgba(255,93,143,.25)}
+.field input::placeholder{color:rgba(255,238,244,.45)}
+.share-box{margin-top:20px;text-align:left}
+.share-label{font-size:.9rem;margin-bottom:8px;color:#ffd1e3}
+.share-row{display:flex;gap:8px;margin-bottom:14px}
+.share-row input{
+  flex:1;min-width:0;padding:11px 12px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);
+  color:#ffeef4;font-size:.85rem;
+}
+.btn.small{padding:10px 18px;font-size:.9rem}
+.edit-names{display:block;margin:14px auto 0;font-size:.8rem;color:#ffd1e3;opacity:.7;text-decoration:underline}
+.edit-names:hover{opacity:1}
+
+/* ================= small screens ================= */
+@media (max-width:520px){
+  .paper{padding:30px 20px 24px;font-size:.98rem}
+  .paper h2{font-size:1.8rem}
+  .q-btns{gap:12px}
+  .btn{padding:13px 24px}
+  .addr{font-size:.8rem}
+}
